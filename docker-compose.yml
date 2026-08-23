@@ -46,6 +46,21 @@ services:
       SPRING_APPLICATION_NAME: account-service
     networks:
       - spring-microservice
+
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/microservice?createDatabaseIfNotExist=true&characterEncoding=UTF-8&server
+      SPRING_DATASOURCE_USERNAME: datrixdev
+      SPRING_DATASOURCE_PASSWORD: dat23326
+      SPRING_APPLICATION_NAME: auth-service
+    networks:
+      - spring-microservice
 networks:
   spring-microservice:
     driver: bridge
