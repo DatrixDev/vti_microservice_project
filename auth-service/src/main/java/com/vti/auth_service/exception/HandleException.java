@@ -79,8 +79,8 @@ public class HandleException extends ResponseEntityExceptionHandler {
         return new ResponseEntity<>(authenticationResponse, HttpStatus.UNAUTHORIZED);
     }
 
-    @ExceptionHandler(ValidationException.class)
-    public ResponseEntity<Object> handleMalformedJwtException(ValidationException ex) throws JsonProcessingException {
+    @ExceptionHandler(CustomException.class)
+    public ResponseEntity<Object> handleMalformedJwtException(CustomException ex) throws JsonProcessingException {
         AuthenticationResponseDTO authenticationResponse = AuthenticationResponseDTO.builder()
                 .message(ex.getMessage())
                 .status(ex.getStatus().value())
