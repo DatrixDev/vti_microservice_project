@@ -1,4 +1,15 @@
 services:
+  eureka-server:
+    container_name: eureka-server
+    build:
+      context: ./eureka-server
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8761:8761"
+    networks:
+      - spring-microservice
+
   mysql:
     container_name: mysql
     build:
@@ -15,6 +26,8 @@ services:
       - ./mysql/mysql-data:/var/lib/mysql
     networks:
       - spring-microservice
+
+
   department-service:
     container_name: department-service
     build:
@@ -24,13 +37,18 @@ services:
       - "8080:8080"
 #    depends_on:
 #      - mysql
-    networks:
-      - spring-microservice
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/microservice?createDatabaseIfNotExist=true&characterEncoding=UTF-8&server
       SPRING_DATASOURCE_USERNAME: datrixdev
       SPRING_DATASOURCE_PASSWORD: dat23326
       SPRING_APPLICATION_NAME: department-service
+    depends_on:
+      - eureka-server
+      - mysql
+    networks:
+      - spring-microservice
+
+
 
   account-service:
     build:
@@ -44,8 +62,13 @@ services:
       SPRING_DATASOURCE_USERNAME: datrixdev
       SPRING_DATASOURCE_PASSWORD: dat23326
       SPRING_APPLICATION_NAME: account-service
+    depends_on:
+      - eureka-server
+      - mysql
     networks:
       - spring-microservice
+
+
 
   auth-service:
     build:
@@ -59,8 +82,13 @@ services:
       SPRING_DATASOURCE_USERNAME: datrixdev
       SPRING_DATASOURCE_PASSWORD: dat23326
       SPRING_APPLICATION_NAME: auth-service
+    depends_on:
+      - eureka-server
+      - mysql
     networks:
       - spring-microservice
+
+
 networks:
   spring-microservice:
     driver: bridge
