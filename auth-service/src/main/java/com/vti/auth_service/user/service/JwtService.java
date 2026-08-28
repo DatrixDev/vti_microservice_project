@@ -29,7 +29,7 @@ public class JwtService {
     @Value("${app.auth.tokenExpiration}")
     private long expiration;
 
-    @Value("${app.value.refreshTokenExpiration}")
+    @Value("${app.auth.refreshTokenExpiration}")
     private long refreshExpiration;
 
     public String generateAccessToken(UserDetails userDetails) {

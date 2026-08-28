@@ -27,7 +27,7 @@ public class User implements UserDetails {
     @Column(name = "username",length = 10,nullable = false)
     private String username;
 
-    @Column(name="firstName",length = 50,nullable = false)
+    @Column(name="firstname",length = 50,nullable = false)
     private String firstName;
 
     @Column(name = "lastname", length = 50, nullable = true)
