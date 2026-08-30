@@ -50,8 +50,9 @@ public class AuthenticationFilter implements GatewayFilter {
     }
 
     private boolean isAuthMissing(ServerHttpRequest request) {
-        return request.getHeaders().getFirst("Authorization") == null;
+        return !request.getHeaders().containsHeader("Authorization");
     }
+
     private void populateRequestWithHeader(ServerWebExchange exchange, String token) {
         Claims claims = jwtUtil.getAllClaimsFromToken(token);
         exchange.getRequest().mutate()
