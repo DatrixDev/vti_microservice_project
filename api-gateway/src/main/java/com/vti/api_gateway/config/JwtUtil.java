@@ -53,8 +53,9 @@ public class JwtUtil {
             System.out.println("Token **************" + token);
             Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
             return true;
-        }catch (Exception ex) {
-            throw (ex);
+        } catch (Exception ex) {
+            log.error("Token verification failed: {}", ex.getMessage());
+            return false;
         }
     }
 
