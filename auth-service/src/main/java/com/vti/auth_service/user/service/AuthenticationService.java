@@ -45,7 +45,7 @@ public class AuthenticationService {
                 .build();
 
         Optional<User> userFoundByEmail = userRepository.findByEmail(user.getEmail());
-        Optional<User> userFoundByUsername = userRepository.findByEmail(user.getUsername());
+        Optional<User> userFoundByUsername = userRepository.findByUsername(user.getUsername());
         if (userFoundByEmail.isPresent() || userFoundByUsername.isPresent()) {
             throw new ConstraintViolationException("User already exists!", null);
         }
@@ -66,7 +66,10 @@ public class AuthenticationService {
         Optional<User> userFoundByUsername = userRepository.findByUsername(loginRequestDTO.getUsername());
         if (userFoundByUsername.isPresent()) {
             User user = userFoundByUsername.get();
-            String accessToken = jwtService.generateAccessToken(user);
+            java.util.Map<String, Object> claims = new java.util.HashMap<>();
+            claims.put("id", user.getId());
+            claims.put("role", user.getRole() != null ? user.getRole().name() : "");
+            String accessToken = jwtService.generateAccessToken(claims, user);
             String refreshToken = jwtService.generateRefreshToken(user);
             user.setAccessToken(accessToken);
             user.setRefreshToken(refreshToken);
@@ -112,7 +115,10 @@ public class AuthenticationService {
             throw new CustomException(HttpStatus.UNAUTHORIZED, "Token of the user revoked");
         }
 
-        String accessToken = jwtService.generateAccessToken(user);
+        java.util.Map<String, Object> claims = new java.util.HashMap<>();
+        claims.put("id", user.getId());
+        claims.put("role", user.getRole() != null ? user.getRole().name() : "");
+        String accessToken = jwtService.generateAccessToken(claims, user);
         String newRefreshToken = jwtService.generateRefreshToken(user);
         user.setAccessToken(accessToken);
         user.setRefreshToken(newRefreshToken);

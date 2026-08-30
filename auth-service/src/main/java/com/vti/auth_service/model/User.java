@@ -24,7 +24,7 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "username",length = 10,nullable = false)
+    @Column(name = "username",length = 50,nullable = false)
     private String username;
 
     @Column(name="firstname",length = 50,nullable = false)
@@ -36,7 +36,7 @@ public class User implements UserDetails {
     @Column(name = "email", length = 50, nullable = true)
     private String email;
 
-    @Column(name = "password", length = 150, unique = true)
+    @Column(name = "password", length = 150)
     private String password;
 
     @Enumerated(EnumType.STRING)
@@ -53,7 +53,7 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return role != null ? role.getAuthorities() : List.of();
     }
 
     @Override

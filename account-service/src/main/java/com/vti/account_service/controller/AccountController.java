@@ -27,4 +27,8 @@ public class AccountController {
         );
         return listAccountDTO;
     }
+    @GetMapping("/hello")
+    public String hello(){
+        return "hello";
+    }
 }

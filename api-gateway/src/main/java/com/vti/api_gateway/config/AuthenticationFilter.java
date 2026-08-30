@@ -18,9 +18,20 @@ import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 public class AuthenticationFilter implements GatewayFilter {
     private final JwtUtil jwtUtil;
 
+    public static final java.util.List<String> openApiEndpoints = java.util.List.of(
+            "/api/v1/auth/login",
+            "/api/v1/auth/register",
+            "/api/v1/auth/refresh-token"
+    );
+
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
+        String path = request.getURI().getPath();
+        if (openApiEndpoints.stream().anyMatch(path::contains)) {
+            return chain.filter(exchange);
+        }
+
         if (this.isAuthMissing(request)) {
             throw new CustomException(HttpStatus.UNAUTHORIZED, "Authorization header is missing in request");
         }
