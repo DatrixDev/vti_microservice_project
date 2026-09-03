@@ -69,6 +69,7 @@ services:
       SPRING_DATASOURCE_USERNAME: datrixdev
       SPRING_DATASOURCE_PASSWORD: dat23326
       SPRING_APPLICATION_NAME: department-service
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
     depends_on:
       - eureka-server
       - mysql
@@ -89,6 +90,7 @@ services:
       SPRING_DATASOURCE_USERNAME: datrixdev
       SPRING_DATASOURCE_PASSWORD: dat23326
       SPRING_APPLICATION_NAME: account-service
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
     depends_on:
       - eureka-server
       - mysql
@@ -109,6 +111,7 @@ services:
       SPRING_DATASOURCE_USERNAME: datrixdev
       SPRING_DATASOURCE_PASSWORD: dat23326
       SPRING_APPLICATION_NAME: auth-service
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
     depends_on:
       - eureka-server
       - mysql

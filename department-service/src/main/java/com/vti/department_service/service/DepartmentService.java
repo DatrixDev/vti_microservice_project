@@ -10,6 +10,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class DepartmentService implements IDepartmentService {
 
@@ -24,6 +26,7 @@ public class DepartmentService implements IDepartmentService {
 
     @Override
     public Department getDepartmentById(int id) {
-        return repository.findById(id).isPresent() ? repository.findById(id).get() : null;
+        Optional<Department> departmentOpt = repository.findById(id);
+        return departmentOpt.orElseGet(() -> repository.findById(id).isPresent() ? repository.findById(id).get() : null);
     }
 }

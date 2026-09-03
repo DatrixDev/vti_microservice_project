@@ -28,8 +28,12 @@ public class Department {
     @Column(name = "total_member")
     private int totalMember;
 
-    @Column(name= "type",columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-     @CreationTimestamp
+    @Column(name = "type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private DepartmentType type;
+
+    @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @CreationTimestamp
     private Date createAt;
 
     @OneToMany(mappedBy = "department")
