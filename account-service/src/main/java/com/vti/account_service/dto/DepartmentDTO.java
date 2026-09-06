@@ -9,7 +9,7 @@ import java.util.List;
 
 @Data
 @AllArgsConstructor
-public class DepartmentDTO {
+public class  DepartmentDTO {
     private String name;
     private String type;
     @JsonFormat(pattern = "yyyy-MM-dd")
