@@ -52,7 +52,7 @@ public class AccountController {
 //        DepartmentDTO departmentDTO = restTemplate.getForObject("http://department-service:8080/api/v1/departments/" + departmentId, DepartmentDTO.class);
         DepartmentDTO departmentDTO = departmentFeignClient.getDepartmentById(departmentId);
         log.info("Department DTO: {}",departmentDTO);
-
+//
         return departmentDTO;
     }
 }
